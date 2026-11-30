@@ -2,14 +2,26 @@
   "name": "naturali-skills",
   "owner": { "name": "naturali.ai" },
   "metadata": {
-    "description": "Agent Skills for building, running and auditing AI agents on naturali.ai."
+    "description": "Agent Skills for building, running and auditing AI agents on naturali.ai, and for delivering a product's work with Devanity."
   },
   "plugins": [
     {
       "name": "naturali",
       "description": "The naturali.ai tutorials split into atomic, reusable Agent Skills, plus the core naturali skill.",
-      "source": "./",
+      "source": "./plugins/naturali",
       "strict": false
+    },
+    {
+      "name": "devanity",
+      "description": "Devanity's delivery method as Agent Skills, one per role, plus the Devanity MCP server.",
+      "source": "./plugins/devanity",
+      "strict": false,
+      "mcpServers": {
+        "devanity": {
+          "type": "http",
+          "url": "https://mcp.naturali.ai/devanity"
+        }
+      }
     }
   ]
 }

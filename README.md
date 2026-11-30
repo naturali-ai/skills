@@ -110,6 +110,8 @@ process refuses is left to the process.
 | [`devanity-write-a-brief`](plugins/devanity/skills/devanity-write-a-brief/SKILL.md) | Tasks, milestones and dependencies, refined to ready. |
 | [`devanity-decide`](plugins/devanity/skills/devanity-decide/SKILL.md) | A choice no rule answers: opened, joined, answered, applied. |
 | [`devanity-review-and-validate`](plugins/devanity/skills/devanity-review-and-validate/SKILL.md) | Someone else's change approved or reworked, its effect observed. |
+| [`devanity-tick`](plugins/devanity/skills/devanity-tick/SKILL.md) | One unattended pass over a project, for a routine; it never waits. |
+| [`devanity-me`](plugins/devanity/skills/devanity-me/SKILL.md) | What only the person can move, five items at most. |
 <!-- devanity-skills:end -->
 
 ## Contributing

@@ -56,3 +56,5 @@ The skills below teach only what no guard can check: the judgment.
 | Turn a need into tasks, milestones and dependencies | `devanity-write-a-brief` |
 | Meet a choice no rule answers, or relay a person's answer | `devanity-decide` |
 | Review someone else's change, or observe a validation | `devanity-review-and-validate` |
+| Run one unattended pass over a project | `devanity-tick` |
+| Show a person what only they can move | `devanity-me` |

@@ -43,7 +43,7 @@ resources:
           - effect: Allow
             action: ["*"]
             resource:
-              - sub: 'srn:${ProjectId}:*:*'
+              - sub: 'srn:project/${ProjectId}'
           - effect: Deny
             action: ["memories:CreateMemory", "memories:UpdateMemory"]
   Agent:
@@ -74,7 +74,9 @@ Apply it with `naturali-deploy-a-formation` (parameters
 - Each statement takes `effect`, `action` (e.g. `memories:*`,
   `agents:DeleteAgent`) and optionally `resource` and `condition`
   (`iam:ResourceType` or `iam:ResourceTag/<tag>`). An `Allow` may name only
-  this project's resources (`srn:<project_id>:<type>:<id>`), else `400`.
+  this project's resources (`srn:project/<project_id>`, or under it as
+  `srn:project/<project_id>/<type>/<id>`, a child under its parent), else
+  `400`. Omitting `resource` on an `Allow` grants the whole project.
 - Attaching needs every grant the policy carries, else `403
   POLICY_GRANT_NOT_HELD`: a policy never lends more than its attacher holds.
 - A policy governs the actions the platform runs for the agent, like

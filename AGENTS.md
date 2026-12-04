@@ -32,7 +32,7 @@ Agent Skills for [naturali.ai](https://naturali.ai) and
 ### devanity
 
 - Teach only the judgment the process does not enforce. What a guard refuses stays out; a rule that should be enforced and is not is a Devanity task, never a sentence in a skill.
-- Say what to do and link `https://naturali.ai/docs/devanity/…` for why; never copy the method's text.
+- Say only what to do, as steps: no reasons, no links for why. Every line costs tokens on each load, here and in the MCP prompts that embed the skill.
 - Every kebab-case name in backticks is a tool or value in `contract.json`, or a devanity skill.
 
 ## Before a pull request

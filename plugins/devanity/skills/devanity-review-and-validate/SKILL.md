@@ -1,51 +1,28 @@
 ---
 name: devanity-review-and-validate
-description: Judge someone else's change on a Devanity Track task - review it against the acceptance and approve or send it back, or observe its validation once it is in effect and close it or send it back with what was seen. Use when a task is in_review or validating, or asked to review, verify, check or validate one.
+description: Review a Devanity Track task's change against its acceptance and approve or rework it, or observe its validation and close or rework it. Use when a task is in_review or validating, or asked to review, verify, check or validate one.
 license: Apache-2.0
 metadata:
   author: naturali.ai
-  homepage: https://naturali.ai/docs/devanity/principles#5-the-author-never-verifies-its-own-work
 ---
 
 # Review and validate
 
-Before you start: the `devanity` skill. Why the judge is never the author:
-https://naturali.ai/docs/devanity/principles#5-the-author-never-verifies-its-own-work.
+Judge the task as Track holds it (`get-task`, `get-task-history`), never the author's account.
 
-## Find the work
+## Review
 
-`get-next-task` with `state: in_review` to review, or `state: validating` to
-validate. Read the task from Track, not from the author's account of it:
-`get-task` for the brief and the change, `get-task-history` for every move and
-its note. Judged through the author's reasoning, a change is checked for what
-they meant, not for what they built.
+1. `get-next-task` with `state: in_review`.
+2. Read each `implements` URL in `payload.references` against each `acceptance` item.
+3. All met: `approve`, `note` naming what you checked. Any not met: `rework`, `note` listing each finding and where. Never fix it yourself.
+4. The acceptance cannot settle it: `devanity-decide`, or `escalate` with why.
 
-## Review: does the change meet the acceptance?
+## Validate
 
-1. Read the change itself (each `implements` URL in the task's
-   `payload.references`), against each item of `acceptance`. Judge the change,
-   not the note beside it.
-2. Every item met: `approve`, with a `note` naming what you checked.
-3. Any item not met: `rework`, with a `note` stating each finding as what is
-   wrong and where. Never fix it yourself: a reviewer who patches is the
-   author of the patch, and nobody reviews it.
-4. A finding the acceptance cannot settle (the brief is wrong, a product
-   choice is open) is not a rework: `devanity-decide`, or `escalate` with why.
-
-Review is not validation: approving says the change is right, not that it
-works where it runs.
-
-## Validate: is the effect in effect?
-
-1. Do exactly what `validation` says, where it says. A merged change, green
-   checks or a deploy log are not the effect unless the validation names them.
-2. Seen: `close`, with the observation as the `note`: what you ran, where, and
-   what came back, so a reader can repeat it.
-3. Not seen: `rework`, with what you observed instead. Never close on "mostly",
-   and never reword the validation to fit.
-4. Not observable until a release ships: make the task wait on the release
-   task with `add-task-dependency`, and leave it in `validating`.
-5. Not observable until a date (a metric over a week, a scheduled run):
-   `set-task-hold` until then, with why as the `hold_reason`, and leave it in
-   `validating`; a later pass takes it once the date passes.
-6. Not observable by you at all: `escalate`, saying who or what can observe it.
+1. `get-next-task` with `state: validating`.
+2. Do exactly what `validation` says, where it says. A merge, green checks or a deploy log count only if `validation` names them.
+3. Observed: `close`, `note`: what you ran, where, what came back.
+4. Not observed: `rework`, `note`: what you saw. Never close on a partial result; never reword `validation`.
+5. Waits on a release: `add-task-dependency` on the release task, and leave it.
+6. Waits on a date: `set-task-hold` with `hold_until` and `hold_reason`, and leave it.
+7. You cannot observe it: `escalate`, naming who can.

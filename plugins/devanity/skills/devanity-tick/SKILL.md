@@ -38,10 +38,13 @@ you did not author, as `devanity-review-and-validate` says.
 Take at most the cap: 1 task a pass unless the caller gave `max_tasks`.
 
 1. Pull and work each task as `devanity-work-a-task` says (`get-next-task`,
-   with `within` when the caller named a milestone), up to `deliver` or
-   `propose`. Record the change the way that skill does.
-2. Stop the task at delivery. Never wait for a merge or a deploy to observe
-   the validation: a later pass finds the task in `validating` and does step 2.
+   with `within` when the caller named a milestone), up to its hand-over: the
+   change opened and named as the task's `implements` reference, or proposed
+   for review.
+2. Stop the task there. Never wait for a merge or a deploy: the merge delivers
+   the task, and a later pass finds it in `validating` and does step 2. Where
+   the process has `protected_paths`, a task of yours whose change merged is
+   delivered first, as that skill says.
 3. With a cap of 1, work the task yourself. Above 1, hand each task to its own
    child agent that follows `devanity-work-a-task`; never take two at once in
    one context.

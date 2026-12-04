@@ -5,6 +5,7 @@
     "create-project",
     "get-project",
     "setup-project",
+    "update-process",
     "get-workflow",
     "list-tasks",
     "create-task",
@@ -15,10 +16,13 @@
     "list-task-transitions",
     "transition-task",
     "set-task-priority",
+    "set-task-hold",
     "list-task-dependencies",
     "add-task-dependency",
     "remove-task-dependency",
     "list-task-dependents",
+    "add-task-reference",
+    "remove-task-reference",
     "get-task-history",
     "list-decisions",
     "open-decision",
@@ -27,5 +31,7 @@
     "apply-decision",
     "cancel-decision"
   ],
-  "values": ["one-off"]
+  "values": [
+    "one-off"
+  ]
 }

@@ -1,10 +1,10 @@
 ---
 name: devanity-work-a-task
-description: Take one Devanity Track task from ready to done - pull it, start it, deliver the change, observe its validation and close it, or hand it back with what holds it. Use when asked to work, pull, pick up, continue or finish a task in a Devanity project.
+description: Take one Devanity Track task from ready to a merged change - pull it, start it, build to its brief, name the change as its implements reference and let the merge deliver it, or hand it back with what holds it. Use when asked to work, pull, pick up, continue or finish a task in a Devanity project.
 license: Apache-2.0
 metadata:
   author: naturali.ai
-  homepage: https://naturali.ai/docs/devanity/method#order-and-closing
+  homepage: https://naturali.ai/docs/devanity/method#a-tasks-life
 ---
 
 # Work a task
@@ -38,39 +38,39 @@ https://naturali.ai/docs/devanity/method#order-and-closing.
   not yours: `devanity-decide`. Keep working on what the choice does not
   touch; if nothing is left, `requeue` the task: it waits on the decision,
   blocked, and the next pull takes it once the decision closes.
-- Record what you made as you make it: the change's URL (a pull request, a
-  commit) in the payload's `change` key with `update-task`.
+- Name the change as you open it: `add-task-reference` with `kind`
+  `implements`, its URL (the pull request) and a `note` saying what it does
+  against the acceptance, in one or two sentences a reviewer can check. The
+  merge finds the task by that reference.
 
-## 3. Deliver
+## 3. Hand over
 
-- With the project's `review` at `none`, `deliver`; otherwise `propose` and
-  leave the review to someone who did not write the change
+Who moves the task next depends on the project's process (`get-project`);
+https://naturali.ai/docs/devanity/method#a-tasks-life says who makes each move.
+
+- **`review` `none`, no `protected_paths`:** do not `deliver`. The merge of the
+  change you named delivers the task. Leave it in `in_progress` and stop; never
+  wait for the merge, and never deliver a change that has not merged.
+- **`review` `none`, with `protected_paths`:** once the change merges,
+  `deliver` with `changed_paths`, every path it changes (`[]` for none). A
+  refusal for a protected path means a person integrates it: `escalate` and
+  say so.
+- **`review` `agent` or `person`:** `propose` with `changed_paths` once the
+  change is ready, and leave the review to someone who did not write it
   (`devanity-review-and-validate`).
-- The `note` says what the change does against the acceptance, in one or two
-  sentences a reviewer can check.
-- A change on one of the project's protected paths is a person's to
-  integrate: when the move is refused for it, `escalate` and say so.
 
-## 4. Close on what you observed
+## 4. Closing is someone else's
 
-Delivered is not in effect: a merged change, green checks or a passing test
-suite are not the validation unless the brief's validation says exactly that
+Delivered is not in effect: the task waits in `validating` until its
+validation is observed
 ([Delivered is not in effect](https://naturali.ai/docs/devanity/track#layer-2--process)).
-
-1. Observe the validation where it says: production, the published page, the
-   tool's answer. When shipping waits on a release, the task waits in
-   `validating` until the release task closes.
-2. Seen as the brief describes: `close`, with the observation as the `note`:
-   what you ran, where, and what came back. "Done" or "works" is not an
-   observation.
-3. Not seen: `rework`, with what you observed in the `note`, and go back to
-   step 2. Never close on a partial result, and never edit the validation to
-   match what you got.
-4. Cannot observe it at all (no access, the effect is a person's to see):
-   `escalate`, saying what is missing.
+Observing it and closing are `devanity-review-and-validate`'s; the process's
+`close` says whether you, the implementer, may close at all. Never stay in a
+run to wait for the effect: a later pass finds the task in `validating`.
 
 ## Stopping early
 
-Never leave a task `in_progress` without a note. Hand it back with `requeue`
-when someone else can take it as it stands, or `escalate` when it needs a
-person, and say in the `note` what is done, what is not and what holds it.
+A task stays in `in_progress` only while a change it names waits to merge.
+Otherwise hand it back with `requeue` when someone else can take it as it
+stands, or `escalate` when it needs a person, and say in the `note` what is
+done, what is not and what holds it.

@@ -22,8 +22,9 @@ they meant, not for what they built.
 
 ## Review: does the change meet the acceptance?
 
-1. Read the change itself (the `change` in the payload), against each item of
-   `acceptance`. Judge the change, not the delivery note.
+1. Read the change itself (each `implements` URL in the task's
+   `payload.references`), against each item of `acceptance`. Judge the change,
+   not the note beside it.
 2. Every item met: `approve`, with a `note` naming what you checked.
 3. Any item not met: `rework`, with a `note` stating each finding as what is
    wrong and where. Never fix it yourself: a reviewer who patches is the
@@ -44,4 +45,7 @@ works where it runs.
    and never reword the validation to fit.
 4. Not observable until a release ships: make the task wait on the release
    task with `add-task-dependency`, and leave it in `validating`.
-5. Not observable by you at all: `escalate`, saying who or what can observe it.
+5. Not observable until a date (a metric over a week, a scheduled run):
+   `set-task-hold` until then, with why as the `hold_reason`, and leave it in
+   `validating`; a later pass takes it once the date passes.
+6. Not observable by you at all: `escalate`, saying who or what can observe it.

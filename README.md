@@ -119,8 +119,10 @@ process refuses is left to the process.
 
 A naturali skill draws on its tutorial steps (`metadata.source`), the module
 pages and the `<Type>ResourceProperties` schemas in the formations spec; a
-devanity skill on the Devanity docs and contract. When they change, change the
-skill. `scripts/validate.mjs` parses every `SKILL.md` front matter as YAML, as
+devanity skill on the Devanity docs and contract
+([`https://naturali.ai/devanity/openapi.json`](https://naturali.ai/devanity/openapi.json)),
+which `scripts/validate.mjs` fetches to check every tool and value a devanity
+skill cites. When they change, change the skill. `scripts/validate.mjs` parses every `SKILL.md` front matter as YAML, as
 installers do, and runs in CI.
 
 Descriptions stay under 512 characters: every installed skill's description

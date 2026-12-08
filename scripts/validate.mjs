@@ -19,10 +19,35 @@ const dirs = (path) =>
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
 
-// Each tool and hyphenated value of Devanity's contract; a devanity skill may cite nothing else in backticks.
-// A copy until the contract is public: Track task_vpVytoPv9JS4CWcZ, removed by task_ERnLPKGPz4epK6uP.
-const contract = readJson('plugins/devanity/contract.json');
-const devanityWords = new Set([...(contract?.tools ?? []), ...(contract?.values ?? [])]);
+// Each tool (operationId in kebab-case) and hyphenated enum value of Devanity's contract;
+// a devanity skill may cite nothing else in backticks.
+const DEVANITY_CONTRACT_URL = 'https://naturali.ai/devanity/openapi.json';
+const kebab = (id) => id.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+const contractWords = (spec) => {
+  const words = new Set();
+  for (const item of Object.values(spec.paths ?? {})) {
+    for (const op of Object.values(item)) if (op?.operationId) words.add(kebab(op.operationId));
+  }
+  const walk = (node) => {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (!node || typeof node !== 'object') return;
+    for (const value of Array.isArray(node.enum) ? node.enum : []) {
+      if (typeof value === 'string' && value.includes('-')) words.add(value);
+    }
+    Object.values(node).forEach(walk);
+  };
+  walk(spec);
+  return words;
+};
+let devanityWords = new Set();
+try {
+  const response = await fetch(DEVANITY_CONTRACT_URL);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  devanityWords = contractWords(await response.json());
+  if (!devanityWords.size) throw new Error('no operations');
+} catch (error) {
+  errors.push(`${DEVANITY_CONTRACT_URL}: ${error.message}`);
+}
 
 const plugins = dirs(join(repo, 'plugins'));
 let count = 0;

@@ -11,7 +11,6 @@ Agent Skills for [naturali.ai](https://naturali.ai) and
 | --- | --- |
 | `plugins/<plugin>/skills/<name>/SKILL.md` | One skill. `<plugin>` is the plugin's entry point; every other skill is named `<plugin>-…`. |
 | `plugins/<plugin>/plugin.json`, `mcp.json` | The Agent Plugin manifest and the MCP server it bundles. |
-| `plugins/devanity/contract.json` | Every tool and hyphenated value of Devanity's contract: what a devanity skill may cite. |
 | `.claude-plugin/marketplace.json` | The Claude Code marketplace serving each plugin from `./plugins/<plugin>`. |
 | `skills` | A link to `plugins/naturali/skills`, which naturali.ai publishes from. |
 | `scripts/validate.mjs` | Every rule below that a machine can check; runs in CI. |
@@ -34,7 +33,7 @@ Agent Skills for [naturali.ai](https://naturali.ai) and
 - Teach only the judgment the process does not enforce. What a guard refuses stays out; a rule that should be enforced and is not is a Devanity task, never a sentence in a skill.
 - Setup a person does once (the project, a client, keys, a scheduled routine) goes in `devanity-setup`, never in a role skill.
 - Say only what to do, as steps: no reasons, no links for why. Every line costs tokens on each load, here and in the MCP prompts that embed the skill.
-- Every kebab-case name in backticks is a tool or value in `contract.json`, or a devanity skill.
+- Every kebab-case name in backticks is a tool (operationId in kebab-case) or hyphenated enum value of Devanity's contract, `https://naturali.ai/devanity/openapi.json`, or a devanity skill.
 
 ## Before a pull request
 

@@ -21,4 +21,4 @@ metadata:
    - `validation`: where and how someone else observes the effect once it is live. Not "merged" or "CI green" unless that is the effect.
    Write it for a worker who has only the task. Leave out the how.
 4. `add-task-dependency` only when the task cannot start, or cannot be validated, before the other closes.
-5. `refine` once no field is a guess. Never set a priority.
+5. `refine` once no field is a guess. A bug: fill every field from what you observed and `refine` it in the same run; never leave it in `backlog`. Never set a priority.

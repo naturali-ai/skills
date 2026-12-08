@@ -25,3 +25,4 @@ metadata:
 | Review or validate another's work | `devanity-review-and-validate` |
 | One unattended pass over a project | `devanity-tick` |
 | What waits on a person | `devanity-me` |
+| Set Devanity up, schedule the tick | `devanity-setup` |

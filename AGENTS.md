@@ -13,7 +13,6 @@ Agent Skills for [naturali.ai](https://naturali.ai) and
 | `plugins/<plugin>/plugin.json`, `mcp.json` | The Agent Plugin manifest and the MCP server it bundles. |
 | `plugins/devanity/contract.json` | Every tool and hyphenated value of Devanity's contract: what a devanity skill may cite. |
 | `.claude-plugin/marketplace.json` | The Claude Code marketplace serving each plugin from `./plugins/<plugin>`. |
-| `skills` | A link to `plugins/naturali/skills`, which naturali.ai publishes from. |
 | `scripts/validate.mjs` | Every rule below that a machine can check; runs in CI. |
 
 ## Rules for a skill

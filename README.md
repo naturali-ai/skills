@@ -133,4 +133,4 @@ npm run validate
 
 The site publishes every naturali skill at
 `https://naturali.ai/.well-known/agent-skills/` on its next deploy, read
-through the root `skills` link to `plugins/naturali/skills`.
+from `plugins/naturali/skills`.

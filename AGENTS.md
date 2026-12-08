@@ -12,7 +12,6 @@ Agent Skills for [naturali.ai](https://naturali.ai) and
 | `plugins/<plugin>/skills/<name>/SKILL.md` | One skill. `<plugin>` is the plugin's entry point; every other skill is named `<plugin>-…`. |
 | `plugins/<plugin>/plugin.json`, `mcp.json` | The Agent Plugin manifest and the MCP server it bundles. |
 | `.claude-plugin/marketplace.json` | The Claude Code marketplace serving each plugin from `./plugins/<plugin>`. |
-| `skills` | A link to `plugins/naturali/skills`, which naturali.ai publishes from. |
 | `scripts/validate.mjs` | Every rule below that a machine can check; runs in CI. |
 
 ## Rules for a skill

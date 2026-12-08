@@ -17,6 +17,6 @@ Ask the person for each value; never pick one for them.
 4. Routine, in the client's scheduler:
    - Connectors: the Devanity MCP server, on a key of the project.
    - Repositories: every one its tasks change.
-   - Prompt: the `tick` prompt with `project_id`, and `within` or `max_tasks` if the person gave them; a client without prompts gets "Run the devanity-tick skill on project" and the id.
+   - Prompt, as plain text, never a slash command: "Run the Devanity tick on project" and the id, plus "within" and the milestone id if the person gave one.
    - Schedule: the cadence the person gave.
 5. Check: `get-project` answers the process; run the routine once now and show its report.

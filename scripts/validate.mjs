@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks every plugins/<plugin>/skills/<name>/SKILL.md against the Agent Skills spec and this repo's conventions.
-import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
@@ -108,13 +108,6 @@ for (const entry of marketplace?.plugins ?? []) {
       errors.push(`.claude-plugin/marketplace.json: ${entry.name} server ${server} differs from its mcp.json`);
     }
   }
-}
-
-// landing's emitAgentSkills.mjs reads skills/ until it reads plugins/naturali/skills (Track task_syBp5ZpuHUD8Zhqw);
-// removed by task_0sHXHkZ1xuW6R9l6.
-const link = join(repo, 'skills');
-if (!lstatSync(link, { throwIfNoEntry: false })?.isSymbolicLink() || readlinkSync(link) !== 'plugins/naturali/skills') {
-  errors.push('skills: must be a symlink to plugins/naturali/skills');
 }
 
 if (errors.length) {

@@ -11,6 +11,7 @@ metadata:
 One pass, then stop. Never wait on a merge, a deploy, a release, a person or a refusal: give each item one action, save it on the task (a move's `note`, `add-task-reference`), and leave the rest to the next tick.
 
 1. `get-project`: the process, its queue limits and `implementations_per_tick`.
+   - `merge` is `devanity`: `sync-task-merges` once.
 2. Validate each `validating` task (`list-tasks`, oldest first) as `devanity-review-and-validate` says. `close` refused because you implemented it: skip it.
 3. If `review` is `agent`: review each `in_review` task you did not implement, as `devanity-review-and-validate` says.
 4. With `protected_paths`: `deliver` your `in_progress` tasks whose change merged, as `devanity-work-a-task` says.

@@ -21,6 +21,7 @@
     "add-task-dependency",
     "remove-task-dependency",
     "list-task-dependents",
+    "sync-task-merges",
     "add-task-reference",
     "remove-task-reference",
     "get-task-history",

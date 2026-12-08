@@ -15,10 +15,11 @@ metadata:
    - Other work found: a new task (`devanity-write-a-brief`).
    - A choice nothing answers: `devanity-decide`. If nothing else is left, `requeue`.
 5. Open the pull request, then `add-task-reference`: `kind` `implements`, its `url`, and a `note` saying in 1-2 sentences how it meets `acceptance`.
-6. Hand over, by `get-project`'s process:
+6. Never merge a pull request or enable its auto-merge, even when the task's `payload.merge` says `not_merged`.
+7. Hand over, by `get-project`'s process:
    - `review` `none`, no `protected_paths`: do nothing. The merge delivers the task. Never `deliver` it yourself.
    - `review` `none` with `protected_paths`: after the merge, `deliver` with `changed_paths` (`[]` for none). Refused for a protected path: `escalate`.
    - `review` `agent` or `person`: `propose` with `changed_paths`.
-7. Stop. Never wait for the merge or a deploy. Validation and closing are `devanity-review-and-validate`.
+8. Stop. Never wait for the merge or a deploy. Validation and closing are `devanity-review-and-validate`.
 
 To stop early: `requeue` if someone else can continue, `escalate` if it needs a person, with a `note`: what is done, what is not, what holds it.

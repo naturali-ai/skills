@@ -8,7 +8,7 @@ metadata:
 
 # Tick
 
-One pass, then stop. Never wait on a merge, a deploy, a person or a refusal.
+One pass, then stop. Never wait on a merge, a deploy, a release, a person or a refusal: give each item one action, save it on the task (a move's `note`, `add-task-reference`), and leave the rest to the next tick.
 
 1. `get-project`: the process and its queue limits.
 2. Validate each `validating` task (`list-tasks`, oldest first) as `devanity-review-and-validate` says. `close` refused because you implemented it: skip it.

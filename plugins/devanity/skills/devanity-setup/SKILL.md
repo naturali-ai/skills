@@ -4,7 +4,7 @@ description: Set Devanity up for a person - the project and its process, the rep
 license: Apache-2.0
 metadata:
   author: naturali.ai
-  homepage: https://naturali.ai/docs/devanity/get-started
+  homepage: https://naturali.ai/devanity/docs/get-started
 ---
 
 # Setup

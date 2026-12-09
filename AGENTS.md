@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Agent Skills for [naturali.ai](https://naturali.ai) and
-[Devanity](https://naturali.ai/docs/devanity), packaged as one
+[Devanity](https://naturali.ai/devanity/docs/), packaged as one
 [Agent Plugin](https://agent-plugins.org/specification) per directory under
 `plugins/` and one Claude Code marketplace.
 

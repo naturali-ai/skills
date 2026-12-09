@@ -3,7 +3,7 @@
   "name": "devanity",
   "description": "Deliver a product's work with Devanity: pull, brief, decide, review and validate tasks on Track, plus the Devanity MCP server.",
   "author": { "name": "naturali.ai", "url": "https://naturali.ai" },
-  "homepage": "https://naturali.ai/docs/devanity",
+  "homepage": "https://naturali.ai/devanity/docs/",
   "repository": "https://github.com/naturali-ai/skills",
   "license": "Apache-2.0",
   "keywords": ["agent-skills", "mcp", "devanity", "delivery", "track"]

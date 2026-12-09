@@ -4,7 +4,7 @@ description: Work a Devanity project's Track over the Devanity MCP server - task
 license: Apache-2.0
 metadata:
   author: naturali.ai
-  homepage: https://naturali.ai/docs/devanity
+  homepage: https://naturali.ai/devanity/docs/
   mcp: https://mcp.naturali.ai/devanity
 ---
 

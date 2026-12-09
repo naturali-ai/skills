@@ -5,7 +5,7 @@
 | Plugin | For | MCP server |
 | --- | --- | --- |
 | [`naturali`](plugins/naturali) | Building, running and auditing AI agents on [naturali.ai](https://naturali.ai) | `https://api.naturali.ai/mcp` |
-| [`devanity`](plugins/devanity) | Delivering a product's work with [Devanity](https://naturali.ai/docs/devanity) | `https://mcp.naturali.ai/devanity` |
+| [`devanity`](plugins/devanity) | Delivering a product's work with [Devanity](https://naturali.ai/devanity/docs/) | `https://mcp.naturali.ai/devanity` |
 
 ## naturali
 
@@ -99,7 +99,7 @@ you start** names the skills that produce what it needs.
 
 The method behind Devanity's Track, one skill per role. Each skill teaches the
 judgment no guard can check and links the
-[public docs](https://naturali.ai/docs/devanity/method) for the rest; what the
+[public docs](https://naturali.ai/devanity/docs/method) for the rest; what the
 process refuses is left to the process.
 
 <!-- devanity-skills:start -->

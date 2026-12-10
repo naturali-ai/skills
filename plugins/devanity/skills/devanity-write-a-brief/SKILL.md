@@ -8,13 +8,13 @@ metadata:
 
 # Write a brief
 
-1. `list-tasks` and `list-decisions` for the same intent. If one exists, use it.
+1. Look for the same intent: `list-tasks` with `labels` when you hold an exact key (a bug's fingerprint, an external id), `search-tasks` by subject, `list-decisions`. If one exists, use it. Never page through `list-tasks` for it.
 2. Pick the record:
    - **Task**: one change and the validation it closes on. Two changes checkable on their own are two tasks.
    - **Milestone**: `create-task` with `kind: milestone`; then `add-task-dependency` with the milestone as `task_id` and each task that reaches it as `depends_on_task_id`.
    - **Release**: a task; each task it ships gets `add-task-dependency` on it.
    - **A choice nobody made**: `devanity-decide`.
-3. `create-task` with its `type` and every field in `get-project`'s `brief_fields`, plus `scope`:
+3. `create-task` with its `type`, `labels` holding the exact key when you have one, and every field in `get-project`'s `brief_fields`, plus `scope`:
    - `objective`: the end state, as a fact about the product.
    - `purpose`: what goes wrong, or who waits, without it.
    - `acceptance`: items a reviewer can check against the change.

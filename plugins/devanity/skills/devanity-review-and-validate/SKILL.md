@@ -28,7 +28,7 @@ Judge the task as Track holds it (`get-task`, `get-task-history`), never the aut
    - One for that repository in `ready` or `in_progress`: `add-task-dependency` on it and on its bump task, and leave it.
    - None, or only ones in `in_review`, `validating` or `done`: create them, then the dependencies, and leave it:
      1. Release: `create-task` with `type` `release`, `repo`, `scope` and every `brief_fields` key. `objective`: the repository's next release published with every change merged since its last. `purpose`: the waiting task ids. `acceptance`: the release cut as the repository's release rules say. `validation`: the new version shown where those rules publish it, and the release commit's pipeline run green.
-     2. Bump, when the release reaches where `validation` observes only through another repository's change: `create-task` with that `repo`, `scope` and every `brief_fields` key, then `refine`. `objective`: that repository deploys the new version. `acceptance`: its pins at the new version, as its rules say. `validation`: this task's, rerun after the bump deploys.
+     2. Bump, when the release reaches where `validation` observes only through another repository's change: `search-tasks` for that bump, else `create-task` with that `repo`, `scope` and every `brief_fields` key, then `refine`. `objective`: that repository deploys the new version. `acceptance`: its pins at the new version, as its rules say. `validation`: this task's, rerun after the bump deploys.
      3. `add-task-dependency`: the bump on the release; this task on the release and on the bump.
 7. Waits on a date: `set-task-hold` with `hold_until` and `hold_reason`, and leave it.
 8. You cannot observe it: `escalate`, naming who can.

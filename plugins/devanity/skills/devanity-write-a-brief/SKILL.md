@@ -12,7 +12,7 @@ metadata:
 2. Pick the record:
    - **Task**: one change and the validation it closes on. Two changes checkable on their own are two tasks.
    - **Milestone**: `create-task` with `kind: milestone`; then `add-task-dependency` with the milestone as `task_id` and each task that reaches it as `depends_on_task_id`.
-   - **Release**: a task; each task it ships gets `add-task-dependency` on it.
+   - **Release**: a task; each task it ships gets `add-task-dependency` on it with `kind` `effect`.
    - **A choice nobody made**: `devanity-decide`.
 3. `create-task` with its `type`, `labels` holding the exact key when you have one, and every field in `get-project`'s `brief_fields`, plus `scope`:
    - `objective`: the end state, as a fact about the product.
@@ -23,6 +23,6 @@ metadata:
      - Name the effect, never a run, pull request or deploy id; any later green run or deploy that contains the change counts.
      - Only a person can observe it (a signed-in screen, a visual check, a judgement): start it with `person:` and who.
    Write it for a worker who has only the task. Leave out the how.
-4. `add-task-dependency` only when the task cannot start, or cannot be validated, before the other closes.
+4. `add-task-dependency` only when the task cannot start, or cannot be validated, before the other closes: `prerequisite` (the default) when it cannot start, `effect` when it can be built and delivered but not validated (its release, the bump that deploys it).
 5. Check `validation` against `get-project`'s process: one that relies on a guard or setting the process does not have, rewrite.
 6. `refine` once no field is a guess. Never set a priority.

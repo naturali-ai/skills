@@ -20,7 +20,7 @@ A decision is a choice that changes what gets built and that neither the brief, 
    - `scope`: the smallest part of the product where the choice arises; the common parent when siblings share it; never higher.
    - `options`: two or more, each with what it gains and costs.
    - `recommendation`: the option and one sentence why.
-3. `add-task-dependency` from every task it holds. Keep working on what it does not hold.
+3. `add-task-dependency` from every task it holds (`prerequisite`, the default). Keep working on what it does not hold.
 4. Relay a person's answer, in their words only: `answer-decision` `one-off`, or `rule` naming where the rule lives.
 5. A `rule` answer: put the rule in place (a pull request, the process, a decider); once it is in effect, `apply-decision` with `rule_ref`.
 6. Never change an answered decision: a reversal is a new one. `cancel-decision` only when the question no longer stands, with a `reason`.

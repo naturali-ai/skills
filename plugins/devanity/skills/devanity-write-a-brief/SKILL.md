@@ -19,7 +19,8 @@ metadata:
    - `purpose`: what goes wrong, or who waits, without it.
    - `acceptance`: items a reviewer can check against the change.
    - `validation`: where and how someone else observes the effect once it is live. Not "merged" or "CI green" unless that is the effect.
-     - Make it observable with a tick's own tools: an API call on the deployed product, a log query, a GitHub read (pull request state, workflow run conclusion), a Track read.
+     - Make it observable with a tick's own tools and credentials: an API call on the deployed product, a log query, a GitHub read (pull request state, workflow run conclusion), a Track read.
+     - A call no credential the tick holds can make: name the access it needs. One only an event can show (a real payment, the next deploy of a template): name the event. Neither can show it and tests prove the effect: `merged`.
      - Name the effect, never a run, pull request or deploy id; any later green run or deploy that contains the change counts.
      - Only a person can observe it (a signed-in screen, a visual check, a judgement): start it with `person:` and who.
    Write it for a worker who has only the task. Leave out the how.

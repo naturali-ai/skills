@@ -17,6 +17,6 @@ One pass, then stop. Never wait on a merge, a deploy, a release, a person or a r
 4. With `protected_paths`: `deliver` your `in_progress` tasks whose change merged, as `devanity-work-a-task` says.
 5. Work up to `implementations_per_tick` tasks as `devanity-work-a-task` says, stopping at its hand-over. More than 1: one child agent per task.
    - The task's repository cannot be added here: `requeue` with a `note` naming it, and stop pulling.
-   - `start` refused because a queue is full: stop pulling.
+   - `start` refused because a queue is full: work only the ready releases (`list-tasks` `state` `ready`, `type` `release`), then stop pulling.
 6. Open decisions as `devanity-decide` says. Never answer one or set a priority.
 7. End with: what you closed, handed over or sent back (task ids), and what waits on a person: open decisions, `awaiting_human` tasks, `validating` tasks you could not close and why.

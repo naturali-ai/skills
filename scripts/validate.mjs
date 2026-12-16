@@ -20,7 +20,7 @@ const dirs = (path) =>
     .map((d) => d.name);
 
 // Each tool (operationId in kebab-case) and hyphenated enum value of Devanity's contract;
-// a devanity skill may cite nothing else in backticks.
+// a Devanity skill may cite nothing else in backticks.
 const DEVANITY_CONTRACT_URL = 'https://naturali.ai/devanity/openapi.json';
 const kebab = (id) => id.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 const contractWords = (spec) => {

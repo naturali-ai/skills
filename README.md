@@ -95,7 +95,7 @@ you start** names the skills that produce what it needs.
 | [`naturali-invite-a-colleague`](plugins/naturali/skills/naturali-invite-a-colleague/SKILL.md) | A teammate added to the project by email. |
 <!-- skills:end -->
 
-## devanity
+## Devanity
 
 The method behind Devanity's Track, one skill per role. Each skill teaches the
 judgment no guard can check and links the
@@ -119,9 +119,9 @@ process refuses is left to the process.
 
 A naturali skill draws on its tutorial steps (`metadata.source`), the module
 pages and the `<Type>ResourceProperties` schemas in the formations spec; a
-devanity skill on the Devanity docs and contract
+Devanity skill on the Devanity docs and contract
 ([`https://naturali.ai/devanity/openapi.json`](https://naturali.ai/devanity/openapi.json)),
-which `scripts/validate.mjs` fetches to check every tool and value a devanity
+which `scripts/validate.mjs` fetches to check every tool and value a Devanity
 skill cites. When they change, change the skill. `scripts/validate.mjs` parses every `SKILL.md` front matter as YAML, as
 installers do, and runs in CI.
 

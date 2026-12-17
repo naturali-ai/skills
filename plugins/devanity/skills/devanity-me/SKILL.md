@@ -15,5 +15,5 @@ Read only: fire no transition, answer no decision.
    1. Full queues: limits in `get-project` that pending decisions or `awaiting_human` tasks reached. Every `start` is refused until they drain.
    2. Pending decisions: `list-decisions` with `state: pending`. Cleared by `answer-decision` or `cancel-decision`.
    3. Escalated: `list-tasks` with `state: awaiting_human`, with the escalating `note` (`get-task-history`). Cleared by `resume` or `cancel`.
-   4. Validating: `list-tasks` with `state: validating`, with `implemented_by`. Cleared by `close` or `rework` from someone other than the implementer.
+   4. Validating: `list-tasks` with `state: validating`, with `implemented_by`. Cleared by `close` or `rework` from whoever the process's `close` allows.
 3. Show at most five, in that order, one line each: id and title, why it is the person's, the move that clears it. Say how many more wait. Nothing: say the projects are clear.

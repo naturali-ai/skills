@@ -12,7 +12,7 @@ One pass, then stop. Never wait on a merge, a deploy, a release, a person or a r
 
 1. `get-project`: the process, its queue limits and `implementations_per_tick`.
    - `merge` is `devanity`: `sync-task-merges` once.
-2. Validate each `validating` task (`list-tasks`, oldest first) as `devanity-review-and-validate` says. `close` refused because you implemented it: skip it.
+2. Validate each `validating` task (`list-tasks`, oldest first) as `devanity-review-and-validate` says.
 3. If `review` is `agent`: review each `in_review` task you did not implement, as `devanity-review-and-validate` says.
 4. With `protected_paths`: `deliver` your `in_progress` tasks whose change merged, as `devanity-work-a-task` says.
 5. Work up to `implementations_per_tick` tasks as `devanity-work-a-task` says, stopping at its hand-over. More than 1: one child agent per task.

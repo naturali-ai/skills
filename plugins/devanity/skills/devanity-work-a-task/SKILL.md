@@ -8,7 +8,10 @@ metadata:
 
 # Work a task
 
-1. `get-next-task` with `project_id` (`within` for a milestone). Take what it returns.
+1. `get-next-task` with `project_id` (`within` for a milestone). Take what it returns. A task the person names: `get-task` it.
+   - `ready`: take it.
+   - `in_progress` with a `payload.implemented_by` not yours: do not work it. Tell the person who holds it and ask; never build a second change.
+   - Any other state: not worked here.
 2. `get-task`. If the brief is more than one change, or you cannot tell how to observe `validation`, do not start: fix the brief (`devanity-write-a-brief`).
 3. `transition-task` `start` with an `idempotency_key`. On `TASK_TRANSITION_CONFLICT`, go to 1.
 4. Build to `acceptance` and nothing else.

@@ -18,6 +18,8 @@ metadata:
    - `objective`: the end state, as a fact about the product.
    - `purpose`: what goes wrong, or who waits, without it.
    - `acceptance`: items a reviewer can check against the change.
+     - To improve a number (speed, cost, quality): today's value, the target, how to measure it, and what must not change.
+     - From a drawing, screenshot or mockup: link the file itself, never only describe it, and say that what it does not mark stays as it is.
    - `validation`: where and how someone else observes the effect once it is live. Not "merged" or "CI green" unless that is the effect.
      - Make it observable with a tick's own tools and credentials: an API call on the deployed product, a log query, a GitHub read (pull request state, workflow run conclusion), a Track read.
      - A call no credential the tick holds can make: name the access it needs. One only an event can show (a real payment, the next deploy of a template): name the event. Neither can show it and tests prove the effect: `merged`.

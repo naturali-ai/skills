@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "experts",
+  "description": "Build an Expert on naturali.ai, an agent that works people through your playbooks, and put it in your app, plus the Experts MCP server.",
+  "author": { "name": "naturali.ai", "url": "https://naturali.ai" },
+  "homepage": "https://naturali.ai/experts/docs/",
+  "repository": "https://github.com/naturali-ai/skills",
+  "license": "Apache-2.0",
+  "keywords": ["agent-skills", "mcp", "experts", "playbooks", "chat-ui"]
+}

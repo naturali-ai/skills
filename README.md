@@ -1,11 +1,12 @@
 # naturali.ai skills
 
-[Agent Skills](https://agentskills.io) in two plugins:
+[Agent Skills](https://agentskills.io) in three plugins:
 
 | Plugin | For | MCP server |
 | --- | --- | --- |
 | [`naturali`](plugins/naturali) | Building, running and auditing AI agents on [naturali.ai](https://naturali.ai) | `https://api.naturali.ai/mcp` |
 | [`devanity`](plugins/devanity) | Delivering a product's work with [Devanity](https://naturali.ai/devanity/docs/) | `https://mcp.naturali.ai/devanity` |
+| [`experts`](plugins/experts) | Building an [Expert](https://naturali.ai/experts/docs/) and putting it in your app | `https://mcp.naturali.ai/experts` |
 
 ## naturali
 
@@ -28,6 +29,7 @@ Claude Code:
 /plugin marketplace add naturali-ai/skills
 /plugin install naturali@naturali-skills
 /plugin install devanity@naturali-skills
+/plugin install experts@naturali-skills
 ```
 
 Any agent that reads Agent Skills: copy the directories under
@@ -114,6 +116,18 @@ process refuses is left to the process.
 | [`devanity-me`](plugins/devanity/skills/devanity-me/SKILL.md) | What only the person can move, five items at most. |
 | [`devanity-setup`](plugins/devanity/skills/devanity-setup/SKILL.md) | A project, its repository, the agents' connection and a routine running the tick. |
 <!-- devanity-skills:end -->
+
+## Experts
+
+An Expert, from its playbook to your app. Each skill teaches the choices an
+agent gets wrong and links the guides for the rest.
+
+<!-- experts-skills:start -->
+| Skill | Does |
+| --- | --- |
+| [`experts`](plugins/experts/skills/experts/SKILL.md) | An Expert built, tested and debugged over MCP; start here. |
+| [`experts-ui`](plugins/experts/skills/experts-ui/SKILL.md) | The Expert in your app: sign-in, chat and your own views beside it. |
+<!-- experts-skills:end -->
 
 ## Contributing
 

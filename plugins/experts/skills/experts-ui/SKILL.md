@@ -1,0 +1,69 @@
+---
+name: experts-ui
+description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, replace parts of the layout, set theme and language, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
+license: Apache-2.0
+metadata:
+  author: naturali.ai
+  homepage: https://github.com/naturali-ai/experts/blob/main/docs/README.md
+---
+
+# experts-ui
+
+The guides are the source for every prop, route and hook. Open the one the task needs before writing code.
+
+| Task | Guide |
+| --- | --- |
+| Install in Next.js | [Getting started](https://github.com/naturali-ai/experts/blob/main/docs/getting-started.md) |
+| Configure the server routes and the key's permissions | [The handler](https://github.com/naturali-ai/experts/blob/main/docs/guides/handler.md) |
+| Add an OAuth provider, call naturali as the person | [Sign-in](https://github.com/naturali-ai/experts/blob/main/docs/guides/sign-in.md) |
+| Move the pages' paths, serve them under a base path | [ExpertsApp](https://github.com/naturali-ai/experts/blob/main/docs/guides/experts-app.md) |
+| Add a view, replace or remove a part | [The layout and its slots](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md) |
+| Build your own layout or markup | [Compose your own page](https://github.com/naturali-ai/experts/blob/main/docs/guides/compose.md) |
+| Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
+| Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
+
+## Install
+
+- Use the highest level that fits: `<ExpertsApp/>`, then the parts inside `<ExpertsProvider>`, then the hooks.
+- Keep the project API key and the session secret on the server, in the handler's config. Never give them a `NEXT_PUBLIC_` name or import `@naturali/experts-ui/server` from a client component.
+- Render `<ExpertsApp/>` on a route that catches every path: its pages and each view have paths of their own.
+
+## Add a view
+
+A view is a screen of the app's own, such as a chart, a dataset or a project's runs. Choose what it needs by who opens it:
+
+| Opened by | Give it |
+| --- | --- |
+| The Expert, beside the chat | `path`, `page` and `panel` |
+| The Expert, as a full page | `path` and `page` |
+| Only a button of the app's | `panel`, and call `openPanel(id, params)` |
+
+```tsx
+const runsView: ExpertsView = {
+  id: 'runs',
+  title: 'Runs',
+  path: '/projects/:project/runs',
+  panel: Runs,
+  page: Runs,
+  parse: ({ project }) => (project && /^p_[a-z0-9]+$/.test(project) ? { project } : null),
+};
+
+<ExpertsApp views={[runsView]} />;
+```
+
+1. Give the view params that name the resource, never the data. The component fetches it with the person's access.
+2. Check the params in `parse`: they come from a URL or the model. Authorize the read in the app's API; hiding a view is no permission.
+3. Tell the Expert, in its instructions, when to link to the view and the exact URL to write, on the app's origin. Without it the Expert never opens the view.
+4. The side panel has no list of views. Add a button that calls `openPanel` when people need a way in besides the Expert.
+5. Test it: ask the Expert something that should link to the view, and click the chip.
+
+Keep a view's `path` once people use it: links in past conversations point to it.
+
+## Replace a part
+
+- Change words with `messages` and looks with the theme's CSS variables before replacing a part.
+- Put facts about the conversation in `SessionDetails` and content the person works with in a view.
+
+## Upgrade
+
+Before 1.0 a minor version may break. Read the commits marked `!` in [the history](https://github.com/naturali-ai/experts/commits/main) between the two versions, then typecheck.

@@ -1,7 +1,8 @@
 # AGENTS.md
 
-Agent Skills for [naturali.ai](https://naturali.ai) and
-[Devanity](https://naturali.ai/devanity/docs/), packaged as one
+Agent Skills for [naturali.ai](https://naturali.ai),
+[Devanity](https://naturali.ai/devanity/docs/) and
+[Experts](https://naturali.ai/experts/docs/), packaged as one
 [Agent Plugin](https://agent-plugins.org/specification) per directory under
 `plugins/` and one Claude Code marketplace.
 
@@ -33,6 +34,11 @@ Agent Skills for [naturali.ai](https://naturali.ai) and
 - Setup a person does once (the project, a client, keys, a scheduled routine) goes in `devanity-setup`, never in a role skill.
 - Say only what to do, as steps: no reasons, no links for why. Every line costs tokens on each load, here and in the MCP prompts that embed the skill.
 - Every kebab-case name in backticks is a tool (operationId in kebab-case) or hyphenated enum value of Devanity's contract, `https://naturali.ai/devanity/openapi.json`, or a Devanity skill.
+
+### Experts
+
+- Teach the choices an agent gets wrong and link the guide for the rest: the [Experts docs](https://naturali.ai/experts/docs/) and [experts-ui's](https://github.com/naturali-ai/experts/blob/main/docs/README.md). Never restate a guide's props, routes or fields.
+- `experts-ui` follows the public API of `@naturali/experts-ui`. When it changes, change the skill.
 
 ## Before a pull request
 

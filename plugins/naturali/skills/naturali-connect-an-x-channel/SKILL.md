@@ -1,6 +1,6 @@
 ---
 name: naturali-connect-an-x-channel
-description: Connect an X (Twitter) chat bot to a naturali.ai agent through an x channel so it answers encrypted X Chat direct messages, and prove the round trip on a real DM. Use when asked to connect X or Twitter, answer X DMs with an agent, or find why a naturali X bot does not reply, and on 400 invalid_bot_token, 400 invalid_consumer_credentials, 409 bot_in_use, 429 x_key_registration_limited, 502 x_provisioning_failed or 502 x_unavailable.
+description: Connect an X (Twitter) chat bot to a naturali.ai agent through an x channel so it answers encrypted X Chat direct messages, and prove the round trip on a real DM. Use when asked to connect X or Twitter, answer X DMs with an agent, or find why a naturali X bot does not reply, and on 400 CHANNEL_CREDENTIALS_REJECTED, 409 CHANNEL_ALREADY_CONNECTED, 429 CHANNEL_KEY_REGISTRATION_LIMITED, 502 CHANNEL_PROVISIONING_FAILED or 502 CHANNEL_PROVIDER_UNAVAILABLE.
 license: Apache-2.0
 metadata:
   author: naturali.ai
@@ -53,10 +53,11 @@ resources:
   XBot:
     type: channel
     properties:
-      channel: x
-      bot_token: { param: XBotToken }
-      consumer_key: { param: XConsumerKey }
-      consumer_secret: { param: XConsumerSecret }
+      kind: x
+      credentials:
+        bot_token: { param: XBotToken }
+        consumer_key: { param: XConsumerKey }
+        consumer_secret: { param: XConsumerSecret }
       default:
         action: agent
         agent_id: { ref: Agent }
@@ -71,77 +72,79 @@ Then:
 export CHANNEL=chan_V1StGXR8Z5jdHi6B   # outputs.channel_id
 ```
 
-`GET …/channels/$CHANNEL` (CLI `naturali get-channel`) shows `username` (the
-bot's handle, without `@`), `bot_user_id`, `chat_key_version` and
-`has_credential: true`; no credential is ever returned.
+`GET …/channels/$CHANNEL` (CLI `naturali get-channel`) shows under `config`
+the bot's `username` (its handle, without `@`), `bot_user_id` and
+`chat_key_version`; no credential is ever returned.
 
 | Answer | Meaning |
 | --- | --- |
-| `400 invalid_bot_token` / `400 invalid_consumer_credentials` | X rejected a credential; nothing was provisioned. Copy the consumer pair from the app that owns the bot. |
-| `409 bot_in_use` | Another channel already holds this bot. |
-| `502 x_provisioning_failed` | X refused the webhook or subscription, with X's reason; an app holds a limited number of webhooks. |
-| `429 x_key_registration_limited` | The bot spent its few daily chat key registrations; retry after `details.reset_at`. |
-| `502 x_unavailable` | X could not be reached; retry. |
-| `403 plan_limit_reached` | Active channels are capped across the billing owner's projects (1 Free, 10 Pro, 100 Business), checked before any credential is used. |
-| `501` | X channels are not enabled on this deployment. |
+| `400 CHANNEL_CREDENTIALS_REJECTED` | X rejected the credential `meta.field` names; nothing was provisioned. Copy the consumer pair from the app that owns the bot. |
+| `409 CHANNEL_ALREADY_CONNECTED` | Another channel already holds this bot. |
+| `502 CHANNEL_PROVISIONING_FAILED` | X refused the webhook or subscription, with X's reason; an app holds a limited number of webhooks. |
+| `429 CHANNEL_KEY_REGISTRATION_LIMITED` | The bot spent its few daily chat key registrations; retry after `meta.reset_at`. |
+| `502 CHANNEL_PROVIDER_UNAVAILABLE` | X could not be reached; retry. |
+| `403 PLAN_LIMIT_REACHED` | Active channels are capped across the billing owner's projects (1 Free, 10 Pro, 100 Business), checked before any credential is used. |
 
 - The chat key is registered last, so a refused webhook or subscription spends
   no daily registration. A bot that already registered a key keeps it by
-  adding `chat_private_keys` (exported, base64) and `chat_key_version`; send
-  both or neither. Messages encrypted for an older key cannot be read.
-- `bot_token`, `consumer_key`, `consumer_secret` and `chat_private_keys` are
-  write-only: never stored in the formation, always read as changed, so pass
-  the parameters again on every update. An update rotates only `bot_token`,
-  and only to a token of the same bot.
-- `channel` cannot change on a deployed channel; declare a new one.
+  adding `credentials.chat_private_keys` (exported, base64) and
+  `config.chat_key_version` on the first deploy; send both or neither. Messages encrypted for an older key cannot be read.
+- `credentials` is write-only: never stored in the formation, always read as
+  changed, so pass the parameters again on every update. An update takes a new
+  `bot_token` of the same bot and a new key pair of the same app, never other
+  chat keys.
+- `kind` cannot change on a deployed channel; declare a new one.
 - `default` answers when no route matches and the address has no action of
   its own; `action: agent` keeps one session per X user. X has one surface,
-  `dm`, and the `address_known` route predicate (`GET /v1/channel-kinds`).
+  `dm`, and the `address_known` route predicate (`GET …/channel-kinds`).
 - Without a formation (only when the user asks): `POST …/channels` with
-  `channel: x`, the three credentials and `default` (CLI
-  `naturali create-channel` · SDK `naturali.channels.createChannel`); pass
-  `idempotency_key` so a timed-out create can be retried safely.
+  `kind: x`, `credentials` and `default` (CLI `naturali create-channel` · SDK
+  `naturali.channels.createChannel`). After a timed-out create, list the
+  channels before trying again: a second one for the bot is `409`.
 
 ## 2. Validate it with a real DM
 
 From another X account, open X Chat and send `@username` (the channel's
-`username`) a DM, e.g. `Hello, this is a test.` A first DM is a message
+`config.username`) a DM, e.g. `Hello, this is a test.` A first DM is a message
 request; the channel accepts it before replying. Then confirm from naturali's
-side — one conversation per X user:
+side — one session per X user:
 
-CLI `naturali list-channel-conversations` · SDK `naturali.channels.listChannelConversations`
+CLI `naturali list-sessions --system-tags "channel:$CHANNEL"` · SDK `naturali.sessions.listSessions`
 
 ```bash
-curl -sS "https://api.naturali.ai/v1/projects/$PROJECT/channels/$CHANNEL/conversations" \
+curl -sS "https://api.naturali.ai/v1/projects/$PROJECT/sessions?system_tags=channel:$CHANNEL" \
   -H "Authorization: Bearer $NATURALI_TOKEN"
 ```
 
 ```json
 {
   "data": [{
-    "id": "conv_V1StGXR8Z5jdHi6B",
-    "channel_id": "chan_V1StGXR8Z5jdHi6B",
-    "identifier": "x:dm:2244994945",
+    "id": "sess_V1StGXR8Z5jdHi6B",
+    "agent_id": "agent_V1StGXR8Z5jdHi6B",
     "actor_id": "actor_V1StGXR8Z5jdHi6B",
-    "session_id": "sess_V1StGXR8Z5jdHi6B"
+    "system_tags": {
+      "channel": "chan_V1StGXR8Z5jdHi6B",
+      "address": "addr_V1StGXR8Z5jdHi6B"
+    }
   }],
   "next_cursor": null
 }
 ```
 
 ```bash
-export CONVERSATION=conv_V1StGXR8Z5jdHi6B
+export SESSION=sess_V1StGXR8Z5jdHi6B
 ```
 
-- The identifier is `x:dm:<sender user id>`; filter with `?identifier=`.
-- Empty `data` means no DM reached naturali: check the channel is `active`,
+- `system_tags.address` is the sender's address: `GET …/addresses/{address_id}`
+  shows its `identifier`, `x:dm:<sender user id>`.
+- Empty `data` means no DM reached naturali: check the channel has `active: true`,
   that the DM went to the bot's handle, and that no route or address answers
   `silence`.
 
-CLI `naturali list-channel-conversation-messages` · SDK `naturali.channels.listChannelConversationMessages`
+CLI `naturali list-session-messages` · SDK `naturali.sessions.listSessionMessages`
 
 ```bash
-curl -sS "https://api.naturali.ai/v1/projects/$PROJECT/channels/$CHANNEL/conversations/$CONVERSATION/messages" \
+curl -sS "https://api.naturali.ai/v1/projects/$PROJECT/sessions/$SESSION/messages" \
   -H "Authorization: Bearer $NATURALI_TOKEN"
 ```
 
@@ -155,7 +158,7 @@ curl -sS "https://api.naturali.ai/v1/projects/$PROJECT/channels/$CHANNEL/convers
 }
 ```
 
-Done when the conversation lists both messages with `role: "assistant"` last,
+Done when the session lists both messages with `role: "assistant"` last,
 and the same reply arrived in the X DM.
 
 - Tearing down the channel deletes the subscription and the webhook on your

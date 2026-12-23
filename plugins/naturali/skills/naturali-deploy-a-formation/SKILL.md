@@ -68,12 +68,12 @@ outputs:
 
 - `properties` must match the type's `<Type>ResourceProperties` schema in
   https://naturali.ai/openapi.json; unknown keys are refused.
-- Declarable types: `actor`, `agent`, `ai_provider`, `collection`,
-  `conversation`, `dataset`, `dataset_item`, `decider`, `document`, `eval`,
-  `file`, `guardrail`, `ingestion_rule`, `memory`, `memory_rule`,
+- Declarable types: `actor`, `agent`, `ai_provider`, `channel`,
+  `collection`, `conversation`, `dataset`, `dataset_item`, `decider`,
+  `document`, `eval`, `file`, `guardrail`, `ingestion_rule`, `memory`, `memory_rule`,
   `memory_store`, `metadata_schema`, `model_route`, `oauth_client`,
   `orchestration`, `playbook`, `policy`, `quota`, `secret`, `session`, `tool`,
-  `trigger`, `workflow`, plus naturali's own `channel`, `mcp_server`,
+  `trigger`, `workflow`, plus naturali's own `mcp_server`,
   `naturali_ai_provider` and `webhook` (naturali's webhook, not a built-in).
   Anything else (`api_key`, `chat`, `project_price`) is `400
   unsupported_resource_type`. A project is not declarable.
@@ -85,14 +85,15 @@ outputs:
   `oauth_client`'s `client_secret`), declare a `secret` from the parameter and
   write `{ sub: '{{secret:${Token}}}' }`; a resolved literal credential in a
   tool is `400 LITERAL_CREDENTIAL`.
-- Write-only properties (a channel's `bot_token`/`access_token`/`code`, a
-  `webhook`'s `secret`) are never stored, so they always read as changed and
+- Write-only properties (a channel's whole `credentials`, a `webhook`'s
+  `secret`) are never stored, so they always read as changed and
   every update re-sends them.
 - Declared as on a direct create: a `trigger` without `policy_ids` acts under
   the deploying credential's policy; an `oauth_client` without `redirect_uri`
   (or `null`) gets `https://api.naturali.ai/v1/oauth/callback`.
 - A `ref_attr` to a naturali type resolves any of its string properties as
-  last read, never a credential or write-only one.
+  last read, never a credential or write-only one. A `channel` is not one of
+  them: name its id with `ref`.
 - A per-resource `metadata` bag is free-form. A top-level template `metadata`
   block takes `ref`/`param`/`sub` and is resolved into `resolved_metadata`.
 - Plan limits apply to declarations, on validate too: `403

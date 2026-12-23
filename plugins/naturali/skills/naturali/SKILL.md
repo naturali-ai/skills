@@ -118,7 +118,7 @@ from this summary. Each one that creates a resource adds it to the template that
 | Answer from documents | `files`, `documents`, `ingestion-rules`, `knowledge` | Upload, let ingestion chunk and embed, attach the knowledge base to the agent; `knowledge/search` queries it directly |
 | Call external systems | `tools`, `secrets` | HTTP and MCP tools; credentials as secrets, referenced by id |
 | Remember across conversations | `memory-stores`, `memories` | Attach a memory store to the agent |
-| Talk to people | `channels`, `channel-routes`, `addresses` | WhatsApp, Discord and X; routing by identifier; erasure per address |
+| Talk to people | `channels`, `channel-routes`, `addresses` | WhatsApp, Discord and X; routing by surface and sender; erasure per address |
 | Know who is talking | `actors`, `oauth-clients`, `oauth-connections` | One actor per end user; sign in with a provider and call its API on their behalf |
 | Keep application data | `collections` | Keyed JSON items an agent reads and writes, no embedding |
 | Gate what an agent may do | `guardrails`, `approvals`, `exceptions`, `policies` | Guardrails evaluate every attached action; an approval parks a generation until a human answers; a policy in an agent's or trigger's `policy_ids` caps what its runs may do |

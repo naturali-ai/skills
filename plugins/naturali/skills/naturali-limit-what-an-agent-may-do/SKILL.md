@@ -25,13 +25,11 @@ Ids below are examples; use the ones your own calls return.
 
 ## 1. Declare the policy and attach it
 
-Add the `ProjectId` parameter and `NoMemoryWrites`, and edit `Agent`, in
-`naturali.yaml`:
+Add `NoMemoryWrites` and edit `Agent` in `naturali.yaml`. `${ProjectId}` is
+the project the formation deploys into, filled by naturali: never declare it or
+send a value for it.
 
 ```yaml
-parameters:
-  ProjectId:                       # added; send your PROJECT
-    type: string
 resources:
   NoMemoryWrites:                  # added
     type: policy
@@ -60,9 +58,8 @@ resources:
         - ref: NoMemoryWrites
 ```
 
-Apply it with `naturali-deploy-a-formation` (parameters
-`{"ProjectId":"$PROJECT"}`); the plan creates `NoMemoryWrites` and updates
-`Agent`.
+Apply it with `naturali-deploy-a-formation`; the plan creates `NoMemoryWrites`
+and updates `Agent`.
 
 - A policy on its own grants and refuses nothing; it takes effect where an
   agent's (or a trigger's) `policy_ids` names it. A generation then acts as

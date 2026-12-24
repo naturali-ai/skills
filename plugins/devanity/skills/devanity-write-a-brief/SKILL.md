@@ -14,7 +14,7 @@ metadata:
    - **Milestone**: `create-task` with `kind: milestone`; then `add-task-dependency` with the milestone as `task_id` and each task that reaches it as `depends_on_task_id`.
    - **Release**: a task; each task it ships gets `add-task-dependency` on it with `kind` `effect`.
    - **A choice nobody made**: `devanity-decide`.
-3. `create-task` with its `type`, `labels` holding the exact key when you have one, and every field in `get-project`'s `brief_fields`, plus `scope`:
+3. `create-task` with its `type` (required; `update-task` gives one to a task whose `type` is `null`), `labels` holding the exact key when you have one, and every field in `get-project`'s `brief_fields`, plus `scope`:
    - `objective`: the end state, as a fact about the product.
    - `purpose`: what goes wrong, or who waits, without it.
    - `acceptance`: items a reviewer can check against the change.

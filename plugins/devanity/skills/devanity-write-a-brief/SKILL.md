@@ -28,4 +28,5 @@ metadata:
    Write it for a worker who has only the task. Leave out the how.
 4. `add-task-dependency` only when the task cannot start, or cannot be validated, before the other closes: `prerequisite` (the default) when it cannot start, `effect` when it can be built and delivered but not validated (its release, the bump that deploys it).
 5. Check `validation` against `get-project`'s process: one that relies on a guard or setting the process does not have, rewrite.
-6. `refine` once no field is a guess. Never set a priority.
+6. A known open choice: open it with `devanity-decide` and link it to the task before `refine`.
+7. `refine` once no field is a guess. Never set a priority.

@@ -12,7 +12,7 @@ Read only: fire no transition, answer no decision.
 
 1. Projects: the one named, else every project from `list-projects`.
 2. Gather, oldest first within each:
-   1. Full queues: limits in `get-project` that pending decisions or `awaiting_human` tasks reached. Every `start` is refused until they drain.
+   1. Full queues: limits in `get-project` that pending decisions or `awaiting_human` tasks reached. Until they drain, only a `bug`, `refactor` or `release` starts.
    2. Pending decisions: `list-decisions` with `state: pending`. Cleared by `answer-decision` or `cancel-decision`.
    3. Escalated: `list-tasks` with `state: awaiting_human`, with the escalating `note` (`get-task-history`). Cleared by `resume` or `cancel`.
    4. Validating: `list-tasks` with `state: validating`, with `implemented_by`. Cleared by `close` or `rework` from whoever the process's `close` allows.

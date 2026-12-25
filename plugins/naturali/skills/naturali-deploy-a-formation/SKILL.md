@@ -297,6 +297,7 @@ and `outputs` holds the ids you need.
 
 ## Related skills
 
+- `naturali-deploy-from-github-actions` — plan on each pull request, deploy on merge.
 - `naturali-create-a-project` — the project a formation deploys into.
 - `naturali-enable-naturali-models` — the `Provider` most templates start from.
 - `naturali-create-an-agent` — the `Agent` most templates exist to deploy.

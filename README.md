@@ -53,6 +53,7 @@ you start** names the skills that produce what it needs.
 | [`naturali`](plugins/naturali/skills/naturali/SKILL.md) | The API, auth, clients and modules at a glance; start here. |
 | [`naturali-create-a-project`](plugins/naturali/skills/naturali-create-a-project/SKILL.md) | A project to deploy into, its id as `PROJECT`. |
 | [`naturali-deploy-a-formation`](plugins/naturali/skills/naturali-deploy-a-formation/SKILL.md) | Write, validate, deploy, plan, update and tear down `naturali.yaml`. |
+| [`naturali-deploy-from-github-actions`](plugins/naturali/skills/naturali-deploy-from-github-actions/SKILL.md) | A formation planned on each pull request and deployed on merge. |
 | [`naturali-enable-naturali-models`](plugins/naturali/skills/naturali-enable-naturali-models/SKILL.md) | Every managed model, no vendor account or credential. |
 | [`naturali-bring-your-own-model-key`](plugins/naturali/skills/naturali-bring-your-own-model-key/SKILL.md) | A provider on your own vendor credential. |
 | [`naturali-create-an-agent`](plugins/naturali/skills/naturali-create-an-agent/SKILL.md) | An agent, versioned on every change. |

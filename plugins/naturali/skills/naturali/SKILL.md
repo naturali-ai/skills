@@ -98,7 +98,7 @@ from this summary. Each one that creates a resource adds it to the template that
 
 | Task | Skills |
 | --- | --- |
-| Set up | `naturali-create-a-project`, `naturali-deploy-a-formation`, `naturali-enable-naturali-models`, `naturali-bring-your-own-model-key`, `naturali-invite-a-colleague` |
+| Set up | `naturali-create-a-project`, `naturali-deploy-a-formation`, `naturali-deploy-from-github-actions`, `naturali-enable-naturali-models`, `naturali-bring-your-own-model-key`, `naturali-invite-a-colleague` |
 | Shape an agent | `naturali-create-an-agent`, `naturali-return-structured-output`, `naturali-stop-storing-conversation-content` |
 | Run and debug | `naturali-run-a-generation`, `naturali-converse-in-a-session`, `naturali-read-a-run`, `naturali-replay-a-turn` |
 | Tools | `naturali-give-an-agent-an-http-tool`, `naturali-run-tools-in-your-own-code`, `naturali-call-a-tool-directly` |

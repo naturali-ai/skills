@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./.github/readme-banner.jpg" alt="naturali skills: teach your coding agent to build with naturali" width="100%">
+</p>
+
 # naturali.ai skills
 
 [Agent Skills](https://agentskills.io) in three plugins:

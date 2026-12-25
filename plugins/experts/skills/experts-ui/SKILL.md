@@ -107,10 +107,18 @@ Every list and page a view shows gets an `<EmptyState/>`, by why it is empty:
 1. Never use it while loading or after a failed read: say which it is, and offer to try again after a failure.
 2. When the Expert can take the first step, call `ask(message)` from `useExperts()`, naming the resource in the message: the Expert does not see the page.
 
+## The case beside the chat
+
+The chat and the column beside it fill the same playbook case. It needs no code in the app ([how it works](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md#the-case-beside-the-chat)).
+
+1. Write the fields in the playbook: a schema `title` for the label, the input's `description` for the hint, `enum` or `oneOf` for a list, `format: date` for a calendar. Without a `title` the person reads the input's name.
+2. To know which playbook the Expert is on, read `useSessionCase()`: `playbook` and `case`, `null` while the conversation has none. Never infer it from the messages.
+3. To send a message from a button beside the chat, call `say(message)` from `useExperts()`; `ask(message)` opens a new conversation.
+
 ## Replace a part
 
 - Change words with `messages` and looks with the theme's CSS variables before replacing a part.
-- Put facts about the conversation in `SessionDetails` and content the person works with in a view.
+- `SessionDetails` shows the playbook case the Expert is working on, for the person to follow and fill. Add facts about the conversation as its `children`, and put other content the person works with in a view.
 
 ## Upgrade
 

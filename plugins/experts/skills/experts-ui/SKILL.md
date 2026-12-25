@@ -109,11 +109,13 @@ Every list and page a view shows gets an `<EmptyState/>`, by why it is empty:
 
 ## The case beside the chat
 
-The chat and the column beside it fill the same playbook case. It needs no code in the app ([how it works](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md#the-case-beside-the-chat)).
+The chat and the column beside it fill the same playbook case. The column follows the Expert from one playbook to another; while the person is answering, it stays and says where the Expert went, and a list on top goes back to the conversation's other cases. It needs no code in the app ([how it works](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md#the-case-beside-the-chat)).
 
 1. Write the fields in the playbook: a schema `title` for the label, the input's `description` for the hint, `enum` or `oneOf` for a list, `format: date` for a calendar. Without a `title` the person reads the input's name.
 2. To know which playbook the Expert is on, read `useSessionCase()`: `playbook` and `case`, `null` while the conversation has none. Never infer it from the messages.
 3. To send a message from a button beside the chat, call `say(message)` from `useExperts()`; `ask(message)` opens a new conversation.
+4. To draw the case yourself, render `<SessionCase read={useSessionCase()} />` first and replace it only when it does not fit. Your own markup must do what it does: call `hold(true)` while the person is in a field or has a draft not saved and `hold(false)` after, list `cases` with `select(id)`, and when `expertCase` is not the `case` shown, say so and offer `select(expertCase.id)`.
+5. `select` and `hold` change only the `useSessionCase()` call they come from. Take them from the call that draws the case; elsewhere a call of its own keeps following the Expert.
 
 ## Replace a part
 

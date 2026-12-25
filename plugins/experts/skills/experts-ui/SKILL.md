@@ -1,6 +1,6 @@
 ---
 name: experts-ui
-description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts and action menus, replace parts of the layout, set theme and language, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
+description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts, action menus and empty states, replace parts of the layout, set theme and language, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
 license: Apache-2.0
 metadata:
   author: naturali.ai
@@ -18,7 +18,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Add an OAuth provider, call naturali as the person | [Sign-in](https://github.com/naturali-ai/experts/blob/main/docs/guides/sign-in.md) |
 | Move the pages' paths, serve them under a base path | [ExpertsApp](https://github.com/naturali-ai/experts/blob/main/docs/guides/experts-app.md) |
 | Add a view, replace or remove a part | [The layout and its slots](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md) |
-| Decide where a page or an action goes: sidebar, tabs, side panel, modal, toast, menu | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
+| Decide where a page or an action goes, and what an empty page says | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
 | Build your own layout or markup | [Compose your own page](https://github.com/naturali-ai/experts/blob/main/docs/guides/compose.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
@@ -93,6 +93,19 @@ Use the package's components, never a dialog, toast or menu library:
 2. Prefer a toast with "Undo" to a confirmation when the action can be undone.
 3. Close the modal before the toast, which shows under it. When the action fails, keep the modal open with the message inside.
 4. Put the way out first in the modal's `actions`: the first control gets the focus. Name the other button after the action, "Delete run", not "OK".
+
+## Fill the empty pages
+
+Every list and page a view shows gets an `<EmptyState/>`, by why it is empty:
+
+| Why | Offer as `action` |
+| --- | --- |
+| Nothing was ever there | The step that makes the first one |
+| A search or filter hides all | Clear it |
+| Everything is done | Nothing |
+
+1. Never use it while loading or after a failed read: say which it is, and offer to try again after a failure.
+2. When the Expert can take the first step, call `ask(message)` from `useExperts()`, naming the resource in the message: the Expert does not see the page.
 
 ## Replace a part
 

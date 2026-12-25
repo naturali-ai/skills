@@ -1,6 +1,6 @@
 ---
 name: experts-ui
-description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, replace parts of the layout, set theme and language, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
+description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, replace parts of the layout, set theme and language, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
 license: Apache-2.0
 metadata:
   author: naturali.ai
@@ -18,6 +18,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Add an OAuth provider, call naturali as the person | [Sign-in](https://github.com/naturali-ai/experts/blob/main/docs/guides/sign-in.md) |
 | Move the pages' paths, serve them under a base path | [ExpertsApp](https://github.com/naturali-ai/experts/blob/main/docs/guides/experts-app.md) |
 | Add a view, replace or remove a part | [The layout and its slots](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md) |
+| Decide where a page goes: sidebar, section, tabs, side panel | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
 | Build your own layout or markup | [Compose your own page](https://github.com/naturali-ai/experts/blob/main/docs/guides/compose.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
@@ -36,6 +37,7 @@ A view is a screen of the app's own, such as a chart, a dataset or a project's r
 | --- | --- |
 | The Expert, beside the chat | `path`, `page` and `panel` |
 | The Expert, as a full page | `path` and `page` |
+| The person, from a sidebar | `path`, `page` and `nav` |
 | Only a button of the app's | `panel`, and call `openPanel(id, params)` |
 
 ```tsx
@@ -54,10 +56,27 @@ const runsView: ExpertsView = {
 1. Give the view params that name the resource, never the data. The component fetches it with the person's access.
 2. Check the params in `parse`: they come from a URL or the model. Authorize the read in the app's API; hiding a view is no permission.
 3. Tell the Expert, in its instructions, when to link to the view and the exact URL to write, on the app's origin. Without it the Expert never opens the view.
-4. The side panel has no list of views. Add a button that calls `openPanel` when people need a way in besides the Expert.
+4. Give people a way in besides the Expert: `nav` links the view's page in a sidebar; for a view with only a `panel`, add a button that calls `openPanel`.
 5. Test it: ask the Expert something that should link to the view, and click the chip.
 
 Keep a view's `path` once people use it: links in past conversations point to it.
+
+## Organize the pages
+
+Choose by what changes for the person, before writing the views:
+
+| Changes | Use |
+| --- | --- |
+| The area of the app, with several pages of its own | Another sidebar, in `sidebars` |
+| The subject, in the same area | A link in the sidebar, with the view's `nav` |
+| The angle on the same subject | Tabs in one view, with the tab in the URL |
+| Nothing: they look something up beside the chat | The side panel |
+| The depth: one item of a list | A detail page |
+
+1. Never replace `DataLink` or `SessionActions` to add a link: use `nav`.
+2. Keep the main sidebar for what people use often; settings are one link, to a view whose `sidebar` is another one.
+3. Leave a detail page out of `nav`, nest its path under its list's, and set its `sidebar`. Set `ownLayout` to title it with the item's name.
+4. Never repeat in tabs what a sidebar links to.
 
 ## Replace a part
 

@@ -1,6 +1,6 @@
 ---
 name: experts-ui
-description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, replace parts of the layout, set theme and language, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
+description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts and action menus, replace parts of the layout, set theme and language, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
 license: Apache-2.0
 metadata:
   author: naturali.ai
@@ -18,7 +18,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Add an OAuth provider, call naturali as the person | [Sign-in](https://github.com/naturali-ai/experts/blob/main/docs/guides/sign-in.md) |
 | Move the pages' paths, serve them under a base path | [ExpertsApp](https://github.com/naturali-ai/experts/blob/main/docs/guides/experts-app.md) |
 | Add a view, replace or remove a part | [The layout and its slots](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md) |
-| Decide where a page goes: sidebar, section, tabs, side panel | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
+| Decide where a page or an action goes: sidebar, tabs, side panel, modal, toast, menu | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
 | Build your own layout or markup | [Compose your own page](https://github.com/naturali-ai/experts/blob/main/docs/guides/compose.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
@@ -77,6 +77,22 @@ Choose by what changes for the person, before writing the views:
 2. Keep the main sidebar for what people use often; settings are one link, to a view whose `sidebar` is another one.
 3. Leave a detail page out of `nav`, nest its path under its list's, and set its `sidebar`. Set `ownLayout` to title it with the item's name.
 4. Never repeat in tabs what a sidebar links to.
+
+## Place the actions
+
+Use the package's components, never a dialog, toast or menu library:
+
+| The action | Use |
+| --- | --- |
+| Is secondary, on one row, card or page | `<ActionMenu/>` |
+| Needs a confirmation or a form of up to about 3 fields | `<Modal/>` |
+| Is done | `useToast()` |
+| Failed | A message beside what failed, never a toast |
+
+1. Give a page, not a modal, to content worth a link and to steps in order. Never open a modal over another.
+2. Prefer a toast with "Undo" to a confirmation when the action can be undone.
+3. Close the modal before the toast, which shows under it. When the action fails, keep the modal open with the message inside.
+4. Put the way out first in the modal's `actions`: the first control gets the focus. Name the other button after the action, "Delete run", not "OK".
 
 ## Replace a part
 

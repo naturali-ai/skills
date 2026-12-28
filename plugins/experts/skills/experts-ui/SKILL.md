@@ -1,6 +1,6 @@
 ---
 name: experts-ui
-description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts, action menus and empty states, replace parts of the layout, set theme and language, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
+description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts, action menus and empty states, replace parts of the layout, set theme and language, let naturali host the app with defineApp, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
 license: Apache-2.0
 metadata:
   author: naturali.ai
@@ -13,6 +13,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 
 | Task | Guide |
 | --- | --- |
+| Write screens naturali hosts, with no server | [defineApp](https://github.com/naturali-ai/experts/blob/main/docs/guides/define-app.md) and [Expert apps](https://naturali.ai/docs/modules/expert-apps) |
 | Install in Next.js | [Getting started](https://github.com/naturali-ai/experts/blob/main/docs/getting-started.md) |
 | Configure the server routes and the key's permissions | [The handler](https://github.com/naturali-ai/experts/blob/main/docs/guides/handler.md) |
 | Add an OAuth provider, call naturali as the person | [Sign-in](https://github.com/naturali-ai/experts/blob/main/docs/guides/sign-in.md) |
@@ -20,8 +21,24 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Add a view, replace or remove a part | [The layout and its slots](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md) |
 | Decide where a page or an action goes, and what an empty page says | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
 | Build your own layout or markup | [Compose your own page](https://github.com/naturali-ai/experts/blob/main/docs/guides/compose.md) |
+| Show, grant and sell credits | [Credits](https://github.com/naturali-ai/experts/blob/main/docs/guides/credits.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
+
+## Choose who hosts it
+
+| The app | Put it |
+| --- | --- |
+| Is the Expert, with screens that read and write its cases | On naturali: screens in a `defineApp` file, no server of yours |
+| Needs code of its own on a server, or lives inside another product | In your React or Next.js app |
+
+On naturali:
+
+1. Declare an `expert_app` in the formation template, its `screens` naming the `defineApp` file. A deploy publishes it.
+2. Keep server code, `next/*` and secrets out of the screens: the CLI refuses the first two, and everything in the bundle is public.
+3. Bundle fonts and images as files: the page loads nothing from another site.
+4. Never write a path by hand: the app is under `/app`. Link with `viewHref` or `openView`, and call the package's routes from `basePath` of `useExperts()`. The Expert's instructions do write one: start it with `/app`, as in `/app/projects/<id>/runs`.
+5. Set `welcome_credits` when the Expert charges people: who has no credits account is refused.
 
 ## Install
 
@@ -116,6 +133,12 @@ The chat and the column beside it fill the same playbook case. The column follow
 3. To send a message from a button beside the chat, call `say(message)` from `useExperts()`; `ask(message)` opens a new conversation.
 4. To draw the case yourself, render `<SessionCase read={useSessionCase()} />` first and replace it only when it does not fit. Your own markup must do what it does: call `hold(true)` while the person is in a field or has a draft not saved and `hold(false)` after, list `cases` with `select(id)`, and when `expertCase` is not the `case` shown, say so and offer `select(expertCase.id)`. Count progress over the fields both `required` and `manual`: the others are not asked of the person. After each answer saved, call `keepAnswered(key, label)` from `useExperts()`, and offer a button that hands what `answered` holds to the Expert with `say(message)`.
 5. `select` and `hold` change only the `useSessionCase()` call they come from. Take them from the call that draws the case; elsewhere a call of its own keeps following the Expert.
+
+## A screen that writes a case
+
+1. Read and write with `useCase()`: `write` takes any answer asked of the person, lists and objects included. Never add a route of your own for it.
+2. When `write` or `confirm` answers an error, show it and call `refresh()`: the case may have moved on.
+3. When `case.paused` is `'credits'`, offer the credits page and a button that calls `resume()`.
 
 ## Replace a part
 

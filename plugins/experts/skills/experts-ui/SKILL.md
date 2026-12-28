@@ -37,7 +37,7 @@ On naturali:
 1. Declare an `expert_app` in the formation template, its `screens` naming the `defineApp` file. A deploy publishes it.
 2. Keep server code, `next/*` and secrets out of the screens: the CLI refuses the first two, and everything in the bundle is public.
 3. Bundle fonts and images as files: the page loads nothing from another site.
-4. Never write a path by hand: the app is under `/app`. Link with `viewHref` or `openView`, and call the package's routes from `basePath` of `useExperts()`.
+4. Never write a path by hand: the app is under `/app`. Link with `viewHref` or `openView`, and call the package's routes from `basePath` of `useExperts()`. The Expert's instructions do write one: start it with `/app`, as in `/app/projects/<id>/runs`.
 5. Set `welcome_credits` when the Expert charges people: who has no credits account is refused.
 
 ## Install

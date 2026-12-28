@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "experts",
-  "description": "Build an Expert on naturali.ai, an agent that works people through your playbooks, and put it in your app, plus the Experts MCP server.",
+  "description": "Define work once as playbooks and let an Expert take people through it in any interface: your app, AI assistants and messaging channels. Plus the Experts MCP server.",
   "author": { "name": "naturali.ai", "url": "https://naturali.ai" },
   "homepage": "https://naturali.ai/experts/docs/",
   "repository": "https://github.com/naturali-ai/skills",

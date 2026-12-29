@@ -1,6 +1,6 @@
 ---
 name: experts-ui
-description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts, action menus and empty states, replace parts of the layout, set theme and language, ask approval before the Expert acts, let naturali host the app with defineApp, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
+description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts, menus and empty states, replace parts of the layout, set theme and language, ask approval before the Expert acts, call tools from a screen, let naturali host the app with defineApp, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
 license: Apache-2.0
 metadata:
   author: naturali.ai
@@ -22,6 +22,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Decide where a page or an action goes, and what an empty page says | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
 | Build your own layout or markup | [Compose your own page](https://github.com/naturali-ai/experts/blob/main/docs/guides/compose.md) |
 | Ask the person before the Expert changes something | [Ask before changing something](https://naturali.ai/experts/docs/tutorials/ask-before-changing-something) and [the option](https://github.com/naturali-ai/experts/blob/main/docs/guides/approvals.md) |
+| Call a naturali tool from a screen | [Tools from a screen](https://github.com/naturali-ai/experts/blob/main/docs/guides/tools.md) |
 | Show, grant and sell credits | [Credits](https://github.com/naturali-ai/experts/blob/main/docs/guides/credits.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
@@ -140,6 +141,15 @@ The chat and the column beside it fill the same playbook case. The column follow
 1. Read and write with `useCase()`: `write` takes any answer asked of the person, lists and objects included. Never add a route of your own for it.
 2. When `write` or `confirm` answers an error, show it and call `refresh()`: the case may have moved on.
 3. When `case.paused` is `'credits'`, offer the credits page and a button that calls `resume()`.
+
+## A screen that calls a tool
+
+1. List the tool, then call it with `useTool(name)`: in the `expert_app`'s `tools` on naturali, in the handler's `tools` on your server. Never add a route of your own for it.
+2. Listing a tool lets every signed-in person call it, with any input its schema accepts. Prefer one made for the screen, with narrow `parameters`, and pin in `preset_parameters` what a person must not choose.
+3. Take the person from the `actor_id` the tool receives, never from the input. Pin it on a `builtin` tool that reads one person's records: without it, the tool answers everybody's.
+4. Name the `action` of every `builtin` and `mcp` tool.
+5. `call` never rejects: show the `error` it answers, and call again only what is safe to repeat.
+6. Each call is a run of the project, and what it spends is the person's. Limit per person, in the service it calls, a tool that spends nothing.
 
 ## Ask before the Expert changes something
 

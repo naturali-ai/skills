@@ -1,6 +1,6 @@
 ---
 name: experts-ui
-description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts, action menus and empty states, replace parts of the layout, set theme and language, let naturali host the app with defineApp, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
+description: Put a naturali Expert in a React or Next.js app with @naturali/experts-ui - install the handler and the page, register views the Expert opens beside the chat, organize them in sidebars and tabs, add modals, toasts, action menus and empty states, replace parts of the layout, set theme and language, ask approval before the Expert acts, let naturali host the app with defineApp, upgrade the package. Use when code imports @naturali/experts-ui or an app needs an Expert's sign-in and chat.
 license: Apache-2.0
 metadata:
   author: naturali.ai
@@ -21,6 +21,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Add a view, replace or remove a part | [The layout and its slots](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md) |
 | Decide where a page or an action goes, and what an empty page says | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
 | Build your own layout or markup | [Compose your own page](https://github.com/naturali-ai/experts/blob/main/docs/guides/compose.md) |
+| Ask the person before the Expert changes something | [Approvals](https://github.com/naturali-ai/experts/blob/main/docs/guides/approvals.md) and its [tutorial](https://github.com/naturali-ai/experts/blob/main/docs/tutorials/approvals.md) |
 | Show, grant and sell credits | [Credits](https://github.com/naturali-ai/experts/blob/main/docs/guides/credits.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
@@ -139,6 +140,18 @@ The chat and the column beside it fill the same playbook case. The column follow
 1. Read and write with `useCase()`: `write` takes any answer asked of the person, lists and objects included. Never add a route of your own for it.
 2. When `write` or `confirm` answers an error, show it and call `refresh()`: the case may have moved on.
 3. When `case.paused` is `'credits'`, offer the credits page and a button that calls `resume()`.
+
+## Ask before the Expert changes something
+
+Each person chooses in the app: read only, a "yes" in the chat, or a click.
+
+1. Hold the change with a guardrail on the tool, never with an instruction: a model can ignore one.
+2. Use the handler's `approvals`. Never build your own confirmation, a tool that approves, or a tool that changes the mode.
+3. Answer the guardrail with `approvalMode(actorId)`, taking the actor from the verified token, never from the body. When it throws, let the route fail: the change is refused.
+4. In `getMode`, throw when the read fails; `null` means only that the person never chose.
+5. Set `isSensitive` for what deletes, spends, creates keys or changes access. Take an unknown action as sensitive.
+6. Tell the Expert, in its instructions, to send the request's link on other channels, and never to say it is done before the result does.
+7. Test it: with "Read only", a change is refused; with a request waiting, "yes, but…" approves nothing.
 
 ## Replace a part
 

@@ -21,7 +21,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Add a view, replace or remove a part | [The layout and its slots](https://github.com/naturali-ai/experts/blob/main/docs/guides/layout.md) |
 | Decide where a page or an action goes, and what an empty page says | [Navigation](https://github.com/naturali-ai/experts/blob/main/docs/guides/navigation.md) |
 | Build your own layout or markup | [Compose your own page](https://github.com/naturali-ai/experts/blob/main/docs/guides/compose.md) |
-| Ask the person before the Expert changes something | [Approvals](https://github.com/naturali-ai/experts/blob/main/docs/guides/approvals.md) and its [tutorial](https://github.com/naturali-ai/experts/blob/main/docs/tutorials/approvals.md) |
+| Ask the person before the Expert changes something | [Ask before changing something](https://naturali.ai/experts/docs/tutorials/ask-before-changing-something) and [the option](https://github.com/naturali-ai/experts/blob/main/docs/guides/approvals.md) |
 | Show, grant and sell credits | [Credits](https://github.com/naturali-ai/experts/blob/main/docs/guides/credits.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
@@ -145,13 +145,13 @@ The chat and the column beside it fill the same playbook case. The column follow
 
 Each person chooses in the app: read only, a "yes" in the chat, or a click.
 
-1. Hold the change with a guardrail on the tool, never with an instruction: a model can ignore one.
+1. Hold every change with a guardrail on the tool, `require_decision` whatever the person's mode, never with an instruction: a model can ignore one.
 2. Use the handler's `approvals`. Never build your own confirmation, a tool that approves, or a tool that changes the mode.
-3. Answer the guardrail with `approvalMode(actorId)`, taking the actor from the verified token, never from the body. When it throws, let the route fail: the change is refused.
+3. Leave the mode to the handler. Never have the guardrail ask for it with a `context_tool_id`: that call names no actor.
 4. In `getMode`, throw when the read fails; `null` means only that the person never chose.
 5. Set `isSensitive` for what deletes, spends, creates keys or changes access. Take an unknown action as sensitive.
 6. Tell the Expert, in its instructions, to send the request's link on other channels, and never to say it is done before the result does.
-7. Test it: with "Read only", a change is refused; with a request waiting, "yes, but…" approves nothing.
+7. Test it: with "Read only", a request can only be rejected; with a request waiting, "yes, but…" approves nothing.
 
 ## Replace a part
 

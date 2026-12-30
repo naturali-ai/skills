@@ -153,15 +153,14 @@ The chat and the column beside it fill the same playbook case. The column follow
 
 ## Ask before the Expert changes something
 
-Each person chooses in the app: read only, a "yes" in the chat, or a click.
+Each person chooses in the app: read only, or a click on each change.
 
-1. Put a guardrail on every tool that changes something, never only an instruction: a model can ignore one. It holds the change (`require_decision`) when the mode is `reply` or `click`, and blocks it otherwise, so a mode that cannot be read refuses it.
-2. Use the handler's `approvals`. Never build your own confirmation, a tool that approves, or a tool that changes the mode.
+1. Put a guardrail on every tool that changes something, never only an instruction: a model can ignore one. It holds the change (`require_decision`) when the mode is `click`, and blocks it otherwise, so a mode that cannot be read refuses it.
+2. Use the handler's `approvals`, with the modes `read` and `click`. Never build your own confirmation, a tool that approves, or a tool that changes the mode.
 3. The guardrail reads the mode through its `context_tool_id`: an `http` tool with `actor_token` that calls a route of the app. The route verifies the token and answers `experts.approvalMode(actorId)`. Give the Expert a policy with `tools:CallTool` on that tool, in its `policy_ids`: without it, every change is refused. Follow the [tutorial](https://naturali.ai/experts/docs/tutorials/ask-before-changing-something).
 4. In `getMode`, throw when the read fails; `null` means only that the person never chose.
-5. Set `isSensitive` for what deletes, spends, creates keys or changes access. Take an unknown action as sensitive.
-6. Tell the Expert, in its instructions, to send the request's link on other channels, never to say it is done before the result does, and, when a guardrail blocks a change, to say it may be set to read only instead of trying again.
-7. Test it: with "Read only", the change is refused and no request waits; with a request waiting, "yes, but…" approves nothing.
+5. Tell the Expert, in its instructions, to send the request's link on other channels, never to say it is done before the result does, and, when a guardrail blocks a change, to say it may be set to read only instead of trying again.
+6. Test it: with "Read only", the change is refused and no request waits; with a request waiting, a "yes" in the chat approves nothing.
 
 ## Replace a part
 

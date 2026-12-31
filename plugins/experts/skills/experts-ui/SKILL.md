@@ -26,6 +26,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Show, grant and sell credits | [Credits](https://github.com/naturali-ai/experts/blob/main/docs/guides/credits.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
+| See a component and its states before using it | [Storybook](https://naturali.ai/experts/storybook/) |
 
 ## Choose who hosts it
 
@@ -161,6 +162,15 @@ Each person chooses in the app: read only, or a click on each change.
 4. In `getMode`, throw when the read fails; `null` means only that the person never chose.
 5. Tell the Expert, in its instructions, to send the request's link on other channels, never to say it is done before the result does, and, when a guardrail blocks a change, to say it may be set to read only instead of trying again.
 6. Test it: with "Read only", the change is refused and no request waits; with a request waiting, a "yes" in the chat approves nothing.
+
+## Write a theme
+
+1. Read the brand first: the app's own CSS variables, fonts and corners, or what the user gives you. Ask only for what neither says.
+2. Write one `:root` block with every color of the guide and `--experts-color-scheme`: a color left out keeps the dark default. Set `--experts-button-hover-background` too: its default does not follow the accent. Set the other shape variables only where the brand asks for it.
+3. Use only the variables in the guide, never a selector on the package's classes.
+4. Keep a contrast of at least 4.5:1 for text, muted, signal and error on the background and the surface, and for the text on the accent, on the person's bubble and on the inverse.
+5. Load the fonts in the app: the package only names them.
+6. Tell the user to paste the block in [Your theme](https://naturali.ai/experts/storybook/?path=/story/your-theme--paste-or-upload): it shows the whole app in it and names the variables that do not exist and the colors left out.
 
 ## Replace a part
 

@@ -131,12 +131,10 @@ agent gets wrong and links the guides for the rest.
 | Skill | Does |
 | --- | --- |
 | [`experts`](plugins/experts/skills/experts/SKILL.md) | An Expert built, tested and debugged over MCP; start here. |
-| [`experts-ui`](plugins/experts/skills/experts-ui/SKILL.md) | The Expert in your app: sign-in, chat, your own views beside it and your theme. |
+| [`experts-ui`](plugins/experts/skills/experts-ui/SKILL.md) | The Expert in your app: sign-in, chat and your own views beside it. |
 <!-- experts-skills:end -->
 
-See the components in the [Storybook](https://naturali.ai/experts/storybook/); the docs are
-[Experts'](https://naturali.ai/experts/docs/) and
-[experts-ui's](https://github.com/naturali-ai/experts/blob/main/docs/README.md).
+The UI's components are in its [Storybook](https://naturali.ai/experts/storybook/).
 
 ## Contributing
 

@@ -26,7 +26,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Show, grant and sell credits | [Credits](https://github.com/naturali-ai/experts/blob/main/docs/guides/credits.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
-| See a component and its states before using it | [Storybook](https://naturali.ai/experts/storybook/) |
+| See a component's states | [Storybook](https://naturali.ai/experts/storybook/) |
 
 ## Choose who hosts it
 
@@ -165,12 +165,9 @@ Each person chooses in the app: read only, or a click on each change.
 
 ## Write a theme
 
-1. Read the brand first: the app's own CSS variables, fonts and corners, or what the user gives you. Ask only for what neither says.
-2. Write one `:root` block with every color of the guide and `--experts-color-scheme`: a color left out keeps the dark default. Set `--experts-button-hover-background` too: its default does not follow the accent. Set the other shape variables only where the brand asks for it.
-3. Use only the variables in the guide, never a selector on the package's classes.
-4. Keep a contrast of at least 4.5:1 for text, muted, signal and error on the background and the surface, and for the text on the accent, on the person's bubble and on the inverse.
-5. Load the fonts in the app: the package only names them.
-6. Tell the user to paste the block in [Your theme](https://naturali.ai/experts/storybook/?path=/story/your-theme--paste-or-upload): it shows the whole app in it and names the variables that do not exist and the colors left out.
+1. Read the brand in the app's own CSS and fonts before asking the user.
+2. Set every color of the guide, and `--experts-button-hover-background`, whose default does not follow the accent. Keep each text at 4.5:1 on what it is drawn over.
+3. Have the user paste the CSS in [Your theme](https://naturali.ai/experts/storybook/?path=/story/your-theme--paste-or-upload), which shows the app in it and names unknown variables and missing colors.
 
 ## Replace a part
 

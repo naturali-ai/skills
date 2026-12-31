@@ -134,6 +134,8 @@ agent gets wrong and links the guides for the rest.
 | [`experts-ui`](plugins/experts/skills/experts-ui/SKILL.md) | The Expert in your app: sign-in, chat and your own views beside it. |
 <!-- experts-skills:end -->
 
+The UI's components are in its [Storybook](https://naturali.ai/experts/storybook/).
+
 ## Contributing
 
 A naturali skill draws on its tutorial steps (`metadata.source`), the module

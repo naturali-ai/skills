@@ -26,6 +26,7 @@ The guides are the source for every prop, route and hook. Open the one the task 
 | Show, grant and sell credits | [Credits](https://github.com/naturali-ai/experts/blob/main/docs/guides/credits.md) |
 | Change words or language | [Languages](https://github.com/naturali-ai/experts/blob/main/docs/guides/languages.md) |
 | Change fonts, colors, corners | [Theme](https://github.com/naturali-ai/experts/blob/main/docs/guides/theme.md) |
+| See a component's states | [Storybook](https://naturali.ai/experts/storybook/) |
 
 ## Choose who hosts it
 
@@ -161,6 +162,12 @@ Each person chooses in the app: read only, or a click on each change.
 4. In `getMode`, throw when the read fails; `null` means only that the person never chose.
 5. Tell the Expert, in its instructions, to send the request's link on other channels, never to say it is done before the result does, and, when a guardrail blocks a change, to say it may be set to read only instead of trying again.
 6. Test it: with "Read only", the change is refused and no request waits; with a request waiting, a "yes" in the chat approves nothing.
+
+## Write a theme
+
+1. Read the brand in the app's own CSS and fonts before asking the user.
+2. Set every color of the guide, and `--experts-button-hover-background`, whose default does not follow the accent. Keep each text at 4.5:1 on what it is drawn over.
+3. Have the user paste the CSS in [Your theme](https://naturali.ai/experts/storybook/?path=/story/your-theme--paste-or-upload), which shows the app in it and names unknown variables and missing colors.
 
 ## Replace a part
 
